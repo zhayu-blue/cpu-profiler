@@ -1,0 +1,38 @@
+[Unit]
+Description=CPU Profiler - 7x24 Continuous Performance Monitoring
+Documentation=
+After=network.target
+Wants=network.target
+
+[Service]
+Type=forking
+User=root
+Group=root
+WorkingDirectory=/opt/cpu-profiler
+ExecStart=/opt/cpu-profiler/cpu-profiler.sh start
+ExecStop=/opt/cpu-profiler/cpu-profiler.sh stop
+ExecReload=/opt/cpu-profiler/cpu-profiler.sh restart
+PIDFile=/opt/cpu-profiler/cpu-profiler.pid
+Restart=always
+RestartSec=10s
+StartLimitInterval=60
+StartLimitBurst=3
+
+# 资源限制
+LimitNOFILE=65536
+LimitNPROC=4096
+
+# 安全设置
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=false
+ReadWritePaths=/opt/cpu-profiler
+
+# 日志
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=cpu-profiler
+
+[Install]
+WantedBy=multi-user.target
